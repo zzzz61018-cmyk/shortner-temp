@@ -26,6 +26,9 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ initData: tg.initData })
+      }).catch(() => {
+        status.innerText = "Network error";
+        btn.disabled = false;
       });
 
       const data = await res.json();
@@ -39,3 +42,4 @@
   </script>
 </body>
 </html>
+
